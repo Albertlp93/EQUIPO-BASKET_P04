@@ -1,0 +1,25 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    { "name": "Instalar Angular", "command": "cd angular && npm install" },
+    { "name": "Instalar React Native", "command": "cd react-native && npm install" },
+    { "name": "Instalar Cloud Functions", "command": "cd functions && npm install" }
+  ],
+  "tasks": {
+    "angular": {
+      "name": "Angular (ng serve)",
+      "command": "cd angular && npm run start:sandbox",
+      "runAtStart": true,
+      "preview": { "port": 4200 }
+    },
+    "react-native": {
+      "name": "React Native web (expo start --web)",
+      "command": "cd react-native && npm run start:sandbox",
+      "runAtStart": true,
+      "preview": { "port": 8081 }
+    },
+    "build-angular": { "name": "Compilar Angular (ng build)", "command": "cd angular && npm run build" },
+    "build-react-native": { "name": "Compilar React Native web (expo export)", "command": "cd react-native && npm run build:web" },
+    "test-functions": { "name": "Tests de las Cloud Functions", "command": "cd functions && npm test" }
+  }
+}

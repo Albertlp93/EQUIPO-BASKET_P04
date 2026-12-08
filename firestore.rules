@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Reglas de Firestore de EQUIPO BASKET (Producto 2, ampliadas en el Producto 4 con `dispositivos`).
+// Cualquiera puede leer, crear, editar y borrar jugadores (lo pide el enunciado: la app no tiene login),
+// pero solo se aceptan documentos con los campos y tipos correctos.
+// Se publican con `firebase deploy --only firestore:rules` (o copiándolas en la consola > Reglas > Publicar).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /players/{playerId} {
+      allow read: if true;
+      allow create, update: if jugadorValido(request.resource.data);
+      allow delete: if true;
+    }
+
+    // Producto 4: tokens de Firebase Cloud Messaging de cada navegador o móvil.
+    // El id del documento es el propio token. Las apps solo pueden registrarse (crear o refrescar);
+    // nadie puede leer la lista ni borrarla desde el cliente: solo la Cloud Function (Admin SDK).
+    match /dispositivos/{token} {
+      allow create, update: if request.resource.data.keys().hasOnly(['token', 'plataforma', 'actualizado'])
+        && request.resource.data.token == token
+        && token.size() > 20 && token.size() < 4096
+        && request.resource.data.plataforma in ['web', 'android', 'ios']
+        && request.resource.data.actualizado == request.time;
+      allow read, delete: if false;
+    }
+
+    function jugadorValido(d) {
+      return d.keys().hasOnly(['nombre', 'apellidos', 'posicion', 'dorsal', 'edad', 'altura', 'peso',
+                               'nacionalidad', 'puntosPorPartido', 'fotoUrl', 'videoUrl', 'infoUrl', 'biografia'])
+        && d.keys().hasAll(['nombre', 'apellidos', 'posicion', 'dorsal', 'edad', 'altura', 'peso',
+                            'nacionalidad', 'puntosPorPartido', 'biografia'])
+        && d.nombre is string && d.nombre.size() > 0 && d.nombre.size() <= 40
+        && d.apellidos is string && d.apellidos.size() > 0 && d.apellidos.size() <= 60
+        && d.posicion in ['Base', 'Escolta', 'Alero', 'Ala-Pívot', 'Pívot']
+        && d.dorsal is int && d.dorsal >= 0 && d.dorsal <= 99
+        && d.edad is int && d.edad >= 16 && d.edad <= 50
+        && d.altura is number && d.altura >= 150 && d.altura <= 240
+        && d.peso is number && d.peso >= 50 && d.peso <= 180
+        && d.nacionalidad is string && d.nacionalidad.size() > 0 && d.nacionalidad.size() <= 40
+        && d.puntosPorPartido is number && d.puntosPorPartido >= 0 && d.puntosPorPartido <= 60
+        && d.biografia is string && d.biografia.size() > 0 && d.biografia.size() <= 500
+        && d.get('fotoUrl', '') is string
+        && d.get('videoUrl', '') is string
+        && d.get('infoUrl', '') is string;
+    }
+  }
+}

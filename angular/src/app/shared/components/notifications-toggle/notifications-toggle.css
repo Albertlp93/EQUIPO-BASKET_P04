@@ -1,0 +1,41 @@
+:host {
+  margin-left: auto;
+}
+
+.eb-notif {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.eb-notif--boton {
+  border: 1px solid var(--eb-header-texto);
+  background: transparent;
+  color: var(--eb-header-texto);
+}
+
+.eb-notif--boton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.eb-notif--ok {
+  background: #1f8a4c;
+  color: #fff;
+}
+
+.eb-notif--aviso {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--eb-header-texto-suave);
+}
+
+@media (max-width: 575.98px) {
+  .eb-notif {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.6rem;
+  }
+}

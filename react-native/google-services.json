@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "151972256967",
+    "project_id": "equipo-basket-p02",
+    "storage_bucket": "equipo-basket-p02.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:151972256967:android:a97694cddd9b26753db2e2",
+        "android_client_info": {
+          "package_name": "com.albertlp93.equipobasket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYzHl90kZR06gZFRSbSIoXSwtQmZJVyVU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

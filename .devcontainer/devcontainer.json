@@ -1,0 +1,4 @@
+{
+  "name": "EQUIPO BASKET P04 (Angular + React Native + Cloud Functions)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "equipo-basket-functions",
+  "description": "Cloud Functions de EQUIPO BASKET: push (FCM) al crear o actualizar un jugador",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "serve": "firebase emulators:start --only functions,firestore",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

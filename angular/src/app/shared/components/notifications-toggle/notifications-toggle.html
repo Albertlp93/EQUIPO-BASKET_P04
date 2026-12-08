@@ -1,0 +1,27 @@
+@switch (servicio.estado()) {
+  @case ('activas') {
+    <span class="eb-notif eb-notif--ok" role="status" [title]="'Token FCM: ' + tokenCorto()">
+      <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#bell"></use></svg>
+      Notificaciones activas
+    </span>
+  }
+  @case ('bloqueadas') {
+    <span class="eb-notif eb-notif--aviso" role="status" title="Permítelas desde el candado de la barra de direcciones">
+      <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#lock-keyhole"></use></svg>
+      Notificaciones bloqueadas
+    </span>
+  }
+  @case ('no-soportado') {
+    <span class="eb-notif eb-notif--aviso" role="status" title="Abre la app en una pestaña propia de Chrome, Edge o Firefox">
+      <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#triangle-alert"></use></svg>
+      Sin notificaciones en este navegador
+    </span>
+  }
+  @case ('comprobando') {}
+  @default {
+    <button type="button" class="eb-notif eb-notif--boton" [disabled]="servicio.estado() === 'activando'" (click)="activar()">
+      <svg class="eb-icono" aria-hidden="true"><use href="assets/icons/icons.svg#bell"></use></svg>
+      {{ servicio.estado() === 'activando' ? 'Activando…' : servicio.estado() === 'error' ? 'Reintentar notificaciones' : 'Activar notificaciones' }}
+    </button>
+  }
+}

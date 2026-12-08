@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "EQUIPO BASKET",
+    "slug": "equipo-basket-p04",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#2b1d5e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.albertlp93.equipobasket",
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "EQUIPO BASKET",
+      "shortName": "EQUIPO BASKET",
+      "themeColor": "#2b1d5e",
+      "backgroundColor": "#f5f3fb"
+    },
+    "plugins": [
+      "expo-video",
+      "@react-native-firebase/app",
+      "@react-native-firebase/messaging"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e3cb93b6-dceb-4c7a-bdc3-289d0e35c74f"
+      }
+    }
+  }
+}

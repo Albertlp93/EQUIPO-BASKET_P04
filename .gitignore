@@ -1,0 +1,13 @@
+# Dependencias (cada subproyecto tiene su propio .gitignore además de este)
+node_modules/
+
+# Firebase CLI
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+.runtimeconfig.json
+
+# Sistema
+.DS_Store
+Thumbs.db
